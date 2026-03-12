@@ -1,0 +1,81 @@
+# Build artifacts
+build/
+build-*/
+cmake-build-*/
+out/
+
+# Compiled binaries
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+
+# CUDA artifacts
+*.cubin
+*.fatbin
+*.ptx
+*.ii
+*.i
+*.gpu
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# IDE
+.vs/
+.vscode/
+*.sln
+*.vcxproj*
+*.user
+*.suo
+*.swp
+*.swo
+*~
+
+# Model weights (too large for git)
+models/
+*_weights/
+weights_out/
+nvfp4_weights/
+fp8_weights/
+fp16_weights/
+*.bin
+!scripts/*.py
+
+# Profiling outputs
+*.nsys-rep
+*.ncu-rep
+*.sqlite
+profile_*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+venv/
+.venv/
+*.egg
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary
+tmp/
+temp/

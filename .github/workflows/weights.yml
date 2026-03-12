@@ -1,0 +1,56 @@
+name: Weight Validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_name:
+        description: "HuggingFace model name (e.g., meta-llama/Llama-3.1-7B-Instruct)"
+        required: true
+        type: string
+      quantization_format:
+        description: "Target format: nvfp4, fp8, or fp16"
+        required: true
+        type: choice
+        options:
+          - nvfp4
+          - fp8
+          - fp16
+
+jobs:
+  prepare-and-validate:
+    name: "Quantize ${{ inputs.model_name }} → ${{ inputs.quantization_format }}"
+    runs-on: [self-hosted, gpu]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install torch transformer-engine safetensors numpy tqdm
+
+      - name: Download model
+        run: |
+          huggingface-cli download ${{ inputs.model_name }} \
+            --local-dir ./models/$(basename ${{ inputs.model_name }})
+
+      - name: Run quantization
+        run: |
+          python scripts/prepare_weights.py \
+            --model ./models/$(basename ${{ inputs.model_name }}) \
+            --output ./weights_out \
+            --format ${{ inputs.quantization_format }}
+
+      - name: Validate weights
+        run: |
+          python scripts/validate_weights.py \
+            --weights ./weights_out/weights.bin \
+            --config ./weights_out/model_config.h
+
+      - name: Upload quantized weights
+        uses: actions/upload-artifact@v4
+        with:
+          name: weights-${{ inputs.quantization_format }}-$(basename ${{ inputs.model_name }})
+          path: ./weights_out/

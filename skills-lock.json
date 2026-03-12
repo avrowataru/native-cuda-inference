@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "cuda": {
+      "source": "technillogue/ptx-isa-markdown",
+      "sourceType": "github",
+      "computedHash": "db2fe43d82c83d8d324a5ca48d405d542b251b837dc6740ebcf174ab0297783f"
+    },
+    "cuda-kernels": {
+      "source": "huggingface/kernels",
+      "sourceType": "github",
+      "computedHash": "57d80467460ed7ea361a55b702003ccecc2c7f01c7680fe07db974404d1a0e5e"
+    }
+  }
+}
